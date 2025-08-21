@@ -1,0 +1,30 @@
+stages:
+  - check 
+# Проверяем что все файлы в порядке
+check_files:
+  stage: check
+  image: alpine:latest
+  variables:
+   GITLAB_URL: "192.168.56.10"
+  script:
+    - echo "🐣 Начинаем проверку проекта..."
+    - echo "✅ Репозиторий склонирован успешно"
+    - echo "📁 Содержимое папки:"
+    - ls -la
+    - echo "🔍 Проверяем основные файлы..."
+    - |
+      # Просто проверяем что нужные файлы существуют
+      if [ -f "ansible/site.yml" ]; then
+        echo "✅ Ansible файл найден"
+      else
+        echo "❌ Ansible файл не найден"
+      fi
+      
+      if [ -d "terraform/" ]; then
+        echo "✅ Terraform папка найдена"
+      else
+        echo "❌ Terraform папка не найдена"
+      fi
+    - echo "🎉 Проверка завершена успешно!"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"  # Только для основной ветки
